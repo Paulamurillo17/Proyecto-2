@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package empleados;
-
+import puestos.Puesto;
 /**
  *
  * @author pg610
@@ -40,7 +40,7 @@ public class Empleado {
         this.nombrecompleto = nombrecompleto;
         this.telefono = telefono;
         this.puesto = puesto;
-        this.salario = salario;
+        this.salario = puesto.getSalario();
     }
   
   
