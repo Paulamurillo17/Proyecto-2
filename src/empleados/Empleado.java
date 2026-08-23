@@ -4,6 +4,7 @@
  */
 package empleados;
 import puestos.Puesto;
+
 /**
  *
  * @author pg610
