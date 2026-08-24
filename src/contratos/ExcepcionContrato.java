@@ -9,5 +9,7 @@ package contratos;
  * @author Holam
  */
 public class ExcepcionContrato extends Exception{
-    
+       public ExcepcionContrato(String mensaje) {
+        super(mensaje);
+    }
 }
