@@ -10,4 +10,9 @@ package contratos;
  */
 public class CalculosContrato {
      private final double PORCENTAJE_IMPUESTO = 0.13;
+     public int calcular(LocalDate fechaInicio, LOcalDate fechaFinal) throws ExcepcionContrato{
+         if (fechaInicio==null || fechaFinal ==null ){
+             throw new ExcepcionContrato("Debe de poner las dos fechas tio. ")
+         }
+     }
 }
