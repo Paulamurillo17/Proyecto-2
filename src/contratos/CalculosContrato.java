@@ -9,5 +9,5 @@ package contratos;
  * @author Holam
  */
 public class CalculosContrato {
-    
+     private final double PORCENTAJE_IMPUESTO = 0.13;
 }
