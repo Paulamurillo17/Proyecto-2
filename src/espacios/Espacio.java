@@ -32,6 +32,7 @@ public class Espacio {
     public TipoEspacio getTipo() {
         return tipo;
     }
+    
 
     public Espacio(int numero, TipoEspacio tipo) {
         this.numero = numero;
@@ -39,5 +40,17 @@ public class Espacio {
         this.precioMensual = tipo.getPrecio();
         this.ocupado = false;
         this.tipo = tipo;
+       
+    }
+    public void ocuparEspacio() throws EspacioOcupadoException {
+      if (this.ocupado) {
+            throw new EspacioOcupadoException("El espacio " + numero + "está ocupado.");
+        } this.ocupado = true;
+    }
+
+    public void liberarEspacio()throws EspacioLibreException {
+       if (!this.ocupado) {
+            throw new EspacioLibreException("El espacio " + numero + "está libre.");
+        } this.ocupado = false;
     }
 }
