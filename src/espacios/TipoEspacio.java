@@ -15,7 +15,7 @@ public enum TipoEspacio {
     
     private double tamano;
     private double precio;
-
+    
     public double getTamano() {
         return tamano;
     }
@@ -23,7 +23,6 @@ public enum TipoEspacio {
     public double getPrecio() {
         return precio;
     }
-
     private TipoEspacio(double tamano, double precio) {
         this.tamano = tamano;
         this.precio = precio;
