@@ -3,6 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package contratos;
+import controladorServicios.ControladorServicio;
+import controladorclientes.ControladorCliente;
+import espacios.EspaciosController;
+import java.util.LinkedList;
 
 /**
  *
