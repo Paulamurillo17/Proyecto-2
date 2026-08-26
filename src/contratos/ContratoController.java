@@ -13,6 +13,8 @@ import espacios.Espacio;
 import espacios.TipoEspacio;
 import java.util.ArrayList;
 import modeloServicios.Servicio;
+import espacios.EspacioLibreException;
+import espacios.EspacioOcupadoException;
 
 /**
  *
