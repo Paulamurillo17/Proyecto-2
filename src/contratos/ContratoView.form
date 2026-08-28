@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="2"/>
+    <Property name="title" type="java.lang.String" value="Gesti&#xf3;n de contratos"/>
+    <Property name="resizable" type="boolean" value="false"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+    <SyntheticProperty name="generateCenter" type="boolean" value="false"/>
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Component id="tabContratos" max="32767" attributes="0"/>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Component id="tabContratos" max="32767" attributes="0"/>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JTabbedPane" name="tabContratos">
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout"/>
+      <SubComponents>
+        <Container class="javax.swing.JPanel" name="pnlCrear">
+          <Properties>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                <EmptyBorder bottom="18" left="18" right="18" top="15"/>
+              </Border>
+            </Property>
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
+              <JTabbedPaneConstraints tabName="Crear contratos">
+                <Property name="tabTitle" type="java.lang.String" value="Crear contratos"/>
+              </JTabbedPaneConstraints>
+            </Constraint>
+          </Constraints>
+
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="lblIdentificacion" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <Component id="txtIdentificacion" min="-2" pref="145" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
+                      <Component id="btnBuscarCliente" min="-2" pref="125" max="-2" attributes="0"/>
+                  </Group>
+                  <Component id="lblCliente" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtCliente" min="-2" pref="270" max="-2" attributes="0"/>
+                  <Component id="lblTipoEspacio" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmbTipoEspacio" min="-2" pref="145" max="-2" attributes="0"/>
+                  <Component id="lblFechaInicio" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtFechaInicio" min="-2" pref="120" max="-2" attributes="0"/>
+                  <Component id="lblFechaFinal" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtFechaFinal" min="-2" pref="120" max="-2" attributes="0"/>
+                  <Component id="lblServicios" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <Component id="scrServicios" min="-2" pref="270" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="lblSubtotal" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                              <Component id="txtSubtotal" min="-2" pref="105" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="lblImpuestos" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                              <Component id="txtImpuestos" min="-2" pref="105" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="lblTotal" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                              <Component id="txtTotal" min="-2" pref="105" max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                  </Group>
+                  <Group type="102" attributes="0">
+                      <Component id="btnCrearContrato" min="-2" pref="125" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                      <Component id="btnLimpiar" min="-2" pref="105" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                      <Component id="btnCerrar" min="-2" pref="105" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" attributes="0">
+                      <Component id="lblIdentificacion" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="txtIdentificacion" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
+                          <Component id="btnBuscarCliente" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                      <Component id="lblCliente" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                      <Component id="txtCliente" min="-2" pref="30" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                      <Component id="lblTipoEspacio" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                      <Component id="cmbTipoEspacio" min="-2" pref="30" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                      <Component id="lblFechaInicio" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                      <Component id="txtFechaInicio" min="-2" pref="30" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                      <Component id="lblFechaFinal" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                      <Component id="txtFechaFinal" min="-2" pref="30" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
+                      <Component id="lblServicios" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="scrServicios" min="-2" pref="125" max="-2" attributes="0"/>
+                          <Group type="102" attributes="0">
+                              <Group type="103" groupAlignment="3" attributes="0">
+                                  <Component id="lblSubtotal" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtSubtotal" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="3" attributes="0">
+                                  <Component id="lblImpuestos" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtImpuestos" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="3" attributes="0">
+                                  <Component id="lblTotal" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtTotal" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
+                              </Group>
+                          </Group>
+                      </Group>
+                      <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnCrearContrato" alignment="3" min="-2" pref="34" max="-2" attributes="0"/>
+                          <Component id="btnLimpiar" alignment="3" min="-2" pref="34" max="-2" attributes="0"/>
+                          <Component id="btnCerrar" alignment="3" min="-2" pref="34" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace pref="20" max="32767" attributes="0"/>
+                  </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="lblIdentificacion"><Properties><Property name="text" type="java.lang.String" value="Identificaci&#xf3;n del cliente:"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtIdentificacion"/>
+            <Component class="javax.swing.JButton" name="btnBuscarCliente">
+              <Properties><Property name="text" type="java.lang.String" value="Buscar cliente"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBuscarClienteActionPerformed"/></Events>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblCliente"><Properties><Property name="text" type="java.lang.String" value="Cliente:"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtCliente"><Properties><Property name="editable" type="boolean" value="false"/></Properties></Component>
+            <Component class="javax.swing.JLabel" name="lblTipoEspacio"><Properties><Property name="text" type="java.lang.String" value="Tipo de espacio:"/></Properties></Component>
+            <Component class="javax.swing.JComboBox" name="cmbTipoEspacio"><AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/></AuxValues></Component>
+            <Component class="javax.swing.JLabel" name="lblFechaInicio"><Properties><Property name="text" type="java.lang.String" value="Fecha inicial (AAAA-MM-DD):"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtFechaInicio"/>
+            <Component class="javax.swing.JLabel" name="lblFechaFinal"><Properties><Property name="text" type="java.lang.String" value="Fecha final (AAAA-MM-DD):"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtFechaFinal"/>
+            <Component class="javax.swing.JLabel" name="lblServicios"><Properties><Property name="text" type="java.lang.String" value="Servicios adicionales:"/></Properties></Component>
+            <Container class="javax.swing.JScrollPane" name="scrServicios">
+              <AuxValues><AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/></AuxValues>
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="javax.swing.JList" name="lstServicios">
+                  <AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/></AuxValues>
+                  <Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout$JScrollPaneConstraintsDescription"/></Constraints>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JLabel" name="lblSubtotal"><Properties><Property name="text" type="java.lang.String" value="Subtotal:"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtSubtotal"><Properties><Property name="editable" type="boolean" value="false"/></Properties></Component>
+            <Component class="javax.swing.JLabel" name="lblImpuestos"><Properties><Property name="text" type="java.lang.String" value="Impuestos:"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtImpuestos"><Properties><Property name="editable" type="boolean" value="false"/></Properties></Component>
+            <Component class="javax.swing.JLabel" name="lblTotal"><Properties><Property name="text" type="java.lang.String" value="Total:"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtTotal"><Properties><Property name="editable" type="boolean" value="false"/></Properties></Component>
+            <Component class="javax.swing.JButton" name="btnCrearContrato">
+              <Properties><Property name="text" type="java.lang.String" value="Crear contrato"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCrearContratoActionPerformed"/></Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnLimpiar">
+              <Properties><Property name="text" type="java.lang.String" value="Limpiar"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnLimpiarActionPerformed"/></Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnCerrar">
+              <Properties><Property name="text" type="java.lang.String" value="Cerrar"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCerrarActionPerformed"/></Events>
+            </Component>
+          </SubComponents>
+        </Container>
+
+        <Container class="javax.swing.JPanel" name="pnlConsultar">
+          <Properties>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo"><EmptyBorder bottom="18" left="18" right="18" top="15"/></Border>
+            </Property>
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
+              <JTabbedPaneConstraints tabName="Consultar contratos"><Property name="tabTitle" type="java.lang.String" value="Consultar contratos"/></JTabbedPaneConstraints>
+            </Constraint>
+          </Constraints>
+
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="lblNumeroFiltro" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtNumeroFiltro" min="-2" pref="90" max="-2" attributes="0"/>
+                  <Component id="lblClienteFiltro" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtClienteFiltro" min="-2" pref="190" max="-2" attributes="0"/>
+                  <Component id="lblEspacioFiltro" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtEspacioFiltro" min="-2" pref="90" max="-2" attributes="0"/>
+                  <Component id="lblFechaFiltro" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtFechaFiltro" min="-2" pref="125" max="-2" attributes="0"/>
+                  <Component id="lblEstadoFiltro" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmbEstadoFiltro" min="-2" pref="130" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <Component id="btnBuscarContratos" min="-2" pref="100" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                      <Component id="btnMostrarTodos" min="-2" pref="120" max="-2" attributes="0"/>
+                  </Group>
+                  <Component id="scrContratos" min="-2" pref="680" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <Component id="btnActivarContrato" min="-2" pref="100" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                      <Component id="btnFinalizarContrato" min="-2" pref="100" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                      <Component id="btnCancelarContrato" min="-2" pref="100" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                      <Component id="btnCerrarConsulta" min="-2" pref="100" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" attributes="0">
+                      <Component id="lblNumeroFiltro" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                      <Component id="txtNumeroFiltro" min="-2" pref="28" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
+                      <Component id="lblClienteFiltro" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                      <Component id="txtClienteFiltro" min="-2" pref="28" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
+                      <Component id="lblEspacioFiltro" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                      <Component id="txtEspacioFiltro" min="-2" pref="28" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
+                      <Component id="lblFechaFiltro" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                      <Component id="txtFechaFiltro" min="-2" pref="28" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
+                      <Component id="lblEstadoFiltro" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                      <Component id="cmbEstadoFiltro" min="-2" pref="28" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnBuscarContratos" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                          <Component id="btnMostrarTodos" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
+                      <Component id="scrContratos" min="-2" pref="215" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnActivarContrato" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                          <Component id="btnFinalizarContrato" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                          <Component id="btnCancelarContrato" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                          <Component id="btnCerrarConsulta" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace pref="20" max="32767" attributes="0"/>
+                  </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="lblNumeroFiltro"><Properties><Property name="text" type="java.lang.String" value="N&#xfa;mero:"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtNumeroFiltro"/>
+            <Component class="javax.swing.JLabel" name="lblClienteFiltro"><Properties><Property name="text" type="java.lang.String" value="Cliente:"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtClienteFiltro"/>
+            <Component class="javax.swing.JLabel" name="lblEspacioFiltro"><Properties><Property name="text" type="java.lang.String" value="Espacio:"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtEspacioFiltro"/>
+            <Component class="javax.swing.JLabel" name="lblFechaFiltro"><Properties><Property name="text" type="java.lang.String" value="Fecha (AAAA-MM-DD):"/></Properties></Component>
+            <Component class="javax.swing.JTextField" name="txtFechaFiltro"/>
+            <Component class="javax.swing.JLabel" name="lblEstadoFiltro"><Properties><Property name="text" type="java.lang.String" value="Estado:"/></Properties></Component>
+            <Component class="javax.swing.JComboBox" name="cmbEstadoFiltro"><AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/></AuxValues></Component>
+            <Component class="javax.swing.JButton" name="btnBuscarContratos">
+              <Properties><Property name="text" type="java.lang.String" value="Buscar"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBuscarContratosActionPerformed"/></Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnMostrarTodos">
+              <Properties><Property name="text" type="java.lang.String" value="Mostrar todos"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnMostrarTodosActionPerformed"/></Events>
+            </Component>
+            <Container class="javax.swing.JScrollPane" name="scrContratos">
+              <AuxValues><AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/></AuxValues>
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="javax.swing.JTable" name="tblContratos">
+                  <Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout$JScrollPaneConstraintsDescription"/></Constraints>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JButton" name="btnActivarContrato">
+              <Properties><Property name="text" type="java.lang.String" value="Activar"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnActivarContratoActionPerformed"/></Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnFinalizarContrato">
+              <Properties><Property name="text" type="java.lang.String" value="Finalizar"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnFinalizarContratoActionPerformed"/></Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnCancelarContrato">
+              <Properties><Property name="text" type="java.lang.String" value="Cancelar"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCancelarContratoActionPerformed"/></Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnCerrarConsulta">
+              <Properties><Property name="text" type="java.lang.String" value="Cerrar"/></Properties>
+              <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCerrarConsultaActionPerformed"/></Events>
+            </Component>
+          </SubComponents>
+        </Container>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>
