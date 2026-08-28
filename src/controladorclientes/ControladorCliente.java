@@ -124,7 +124,7 @@ public class ControladorCliente {
             );
         }
 
-       // clientes.remove(cliente);
+       
     }
 
     public ArrayList<Cliente> filtrarPorNombre(String nombre) {
@@ -142,11 +142,12 @@ public class ControladorCliente {
         return clientes;
     }
 
-    public ControladorCliente(ArrayList<Cliente> clientes) {
-        this.clientes = clientes;
+    public ControladorCliente() {
+    clientes = new ArrayList<>();
+}
     }
 
     
     
     
-}
+

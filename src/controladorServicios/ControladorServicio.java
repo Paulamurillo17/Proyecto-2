@@ -117,9 +117,9 @@ public class ControladorServicio {
         return resultado;
     }
 
-    public ControladorServicio(ArrayList<Servicio> servicios, int siguienteCodigo) {
-        this.servicios = servicios;
-        this.siguienteCodigo = siguienteCodigo;
-    }
+    public ControladorServicio() {
+    servicios = new ArrayList<>();
+    siguienteCodigo = 1;
+}
 
 }
