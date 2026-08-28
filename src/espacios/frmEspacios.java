@@ -5,6 +5,7 @@
 package espacios;
 
 import javax.swing.JOptionPane;
+import java.util.ArrayList;
 
 /**
  *
@@ -86,11 +87,18 @@ private void limpiarCampos() {
         texPrecio = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         texEstado = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        cmbFiltroTipo = new javax.swing.JComboBox<>();
+        jLabel7 = new javax.swing.JLabel();
+        cmbFiltroEstado = new javax.swing.JComboBox<>();
         panel3 = new java.awt.Panel();
         btnCancelar = new javax.swing.JButton();
         btnBuscar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
         btnAceptar = new javax.swing.JButton();
+        btnActualizar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        btnFiltrar = new javax.swing.JButton();
 
         jTextField1.setText("jTextField1");
 
@@ -98,7 +106,7 @@ private void limpiarCampos() {
 
         jToggleButton1.setText("jToggleButton1");
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI Emoji", 0, 24)); // NOI18N
         jLabel1.setText("Espacio");
@@ -130,6 +138,16 @@ private void limpiarCampos() {
 
         jLabel5.setText("Estado");
 
+        texEstado.setEditable(false);
+
+        jLabel6.setText("Filtrar por tipo:");
+
+        cmbFiltroTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " Todos, Pequeño, Mediano, Grande" }));
+
+        jLabel7.setText("Filtrar por estado:");
+
+        cmbFiltroEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", " Disponible", " Ocupado" }));
+
         javax.swing.GroupLayout panel2Layout = new javax.swing.GroupLayout(panel2);
         panel2.setLayout(panel2Layout);
         panel2Layout.setHorizontalGroup(
@@ -153,7 +171,17 @@ private void limpiarCampos() {
                 .addGroup(panel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(texEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(panel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panel2Layout.createSequentialGroup()
+                        .addComponent(cmbFiltroTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(cmbFiltroEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(panel2Layout.createSequentialGroup()
+                        .addComponent(jLabel6)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel7)))
+                .addContainerGap(48, Short.MAX_VALUE))
         );
         panel2Layout.setVerticalGroup(
             panel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -163,13 +191,17 @@ private void limpiarCampos() {
                     .addComponent(jLabel2)
                     .addComponent(jLabel3)
                     .addComponent(jLabel4)
-                    .addComponent(jLabel5))
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel6)
+                    .addComponent(jLabel7))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(panel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(texNumero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(texTamanio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(texPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(texEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(texEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbFiltroTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbFiltroEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(27, Short.MAX_VALUE))
         );
 
@@ -186,31 +218,50 @@ private void limpiarCampos() {
         btnAceptar.setText("Aceptar");
         btnAceptar.addActionListener(this::btnAceptarActionPerformed);
 
+        btnActualizar.setText("Actualizar");
+        btnActualizar.addActionListener(this::btnActualizarActionPerformed);
+
+        btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
+
+        btnFiltrar.setText("Filtrar");
+        btnFiltrar.addActionListener(this::btnFiltrarActionPerformed);
+
         javax.swing.GroupLayout panel3Layout = new javax.swing.GroupLayout(panel3);
         panel3.setLayout(panel3Layout);
         panel3Layout.setHorizontalGroup(
             panel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panel3Layout.createSequentialGroup()
-                .addGap(68, 68, 68)
+                .addContainerGap()
                 .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnAceptar)
-                .addContainerGap(129, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnActualizar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnEliminar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnFiltrar)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panel3Layout.setVerticalGroup(
             panel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(panel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAceptar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(panel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(btnFiltrar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnEliminar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnActualizar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(panel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnAceptar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(197, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -234,7 +285,7 @@ private void limpiarCampos() {
                 .addComponent(panel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(panel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         pack();
@@ -275,33 +326,116 @@ private void limpiarCampos() {
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
     private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarActionPerformed
-    String numeroTexto = texNumero.getText();
-    String tipoTexto = texTamanio.getSelectedItem().toString();
+String numeroTexto = texNumero.getText().trim();
+String precioTexto = texPrecio.getText().trim();
 
-    if (numeroTexto.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Debe de digitar un numero en el espacio.");
+if (numeroTexto.isEmpty() || precioTexto.isEmpty()) {
+    JOptionPane.showMessageDialog(this, "Debe completar el número y el precio.");
+    return;
+}
+try {
+    int numero = Integer.parseInt(numeroTexto);
+    double precio = Double.parseDouble(precioTexto);
+    if (numero <= 0) {
+        JOptionPane.showMessageDialog(this, "El número debe ser mayor que cero.");
         return;
     }
 
-    try {
-        int numero = Integer.parseInt(numeroTexto);
+    if (precio <= 0) {
+        JOptionPane.showMessageDialog(this, "El precio debe ser mayor que cero.");
+        return;
+    }
 
-        if (controlador.existeEspacio(numero)) {
-            JOptionPane.showMessageDialog(this, "Ya existe un espacio con ese número.");
+    if (controlador.existeEspacio(numero)) {
+        JOptionPane.showMessageDialog(this, "Ya existe un espacio con ese número.");
+        return;
+    }
+
+    String tipoTexto = texTamanio.getSelectedItem().toString();
+    TipoEspacio tipo = obtenerTipo(tipoTexto);
+
+    Espacio espacio = new Espacio(numero, tipo);
+    espacio.setPrecioMensual(precio);
+    controlador.agregarEspacio(espacio);
+
+    JOptionPane.showMessageDialog(this, "Espacio agregado correctamente.");
+    limpiarCampos();
+
+} catch (NumberFormatException ex) {
+    JOptionPane.showMessageDialog(this, "El número y el precio deben ser numéricos.");
+}
+    }//GEN-LAST:event_btnAceptarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        String numeroTexto = texNumero.getText().trim();
+        String precioTexto = texPrecio.getText().trim();
+            if (numeroTexto.isEmpty() || precioTexto.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Debe completar el número y el precio.");
             return;
         }
+            try {
+                int numero = Integer.parseInt(numeroTexto);
+                double precio = Double.parseDouble(precioTexto);
+                String tipoTexto = texTamanio.getSelectedItem().toString();
+                TipoEspacio tipo = obtenerTipo(tipoTexto);
+                controlador.actualizarEspacio(numero, tipo, precio);
+                JOptionPane.showMessageDialog(this, "Espacio actualizado correctamente.");
+                    limpiarCampos();
+                } catch (NumberFormatException ex) {
+                  JOptionPane.showMessageDialog(this, "El número y el precio deben ser numéricos.");
+            } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+}
+    }//GEN-LAST:event_btnActualizarActionPerformed
 
-        TipoEspacio tipo = obtenerTipo(tipoTexto);
-        Espacio espacio = new Espacio(numero, tipo);
-        controlador.agregarEspacio(espacio);
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        String numeroTexto = texNumero.getText().trim();
 
-        JOptionPane.showMessageDialog(this, "Espacio agregado correctamente.");
+            if (numeroTexto.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Debe ingresar el número del espacio.");
+                 return;
+            }
+
+             try {
+                int numero = Integer.parseInt(numeroTexto);
+                Espacio espacio = controlador.buscarEspacio(numero);
+                if (espacio == null) {
+                    JOptionPane.showMessageDialog(this, "No se encontró el espacio.");
+                return;
+        }
+            int respuesta = JOptionPane.showConfirmDialog(this, "¿Está seguro de eliminar este espacio?", "Confirmar eliminación",
+            JOptionPane.YES_NO_OPTION
+    );
+    if (respuesta == JOptionPane.YES_OPTION) {
+        controlador.eliminarEspacio(espacio);
+        JOptionPane.showMessageDialog(this, "Espacio eliminado correctamente.");
         limpiarCampos();
-
-    } catch (NumberFormatException e) {
-        JOptionPane.showMessageDialog(this, "El número debe contener solo dígitos.");
     }
-    }//GEN-LAST:event_btnAceptarActionPerformed
+} catch (NumberFormatException ex) {
+    JOptionPane.showMessageDialog(this, "El número debe ser numérico.");
+} catch (IllegalArgumentException ex) {
+    JOptionPane.showMessageDialog(this, ex.getMessage());
+}
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnFiltrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFiltrarActionPerformed
+        String tipoTexto = cmbFiltroTipo.getSelectedItem().toString();
+String estado = cmbFiltroEstado.getSelectedItem().toString();
+TipoEspacio tipo = null;
+if (!tipoTexto.equals("Todos")) {
+    tipo = obtenerTipo(tipoTexto);
+}
+ArrayList<Espacio> resultados = controlador.filtrarEspacios(tipo, estado);
+if (resultados.isEmpty()) {
+    JOptionPane.showMessageDialog(this, "No se encontraron espacios.");
+    return;
+}
+String mensaje = "";
+for (Espacio espacio : resultados) {
+    mensaje = mensaje + "Número: " + espacio.getNumero()+ " | Tipo: " + obtenerTextoTipo(espacio.getTipo())+ " | Precio: " + espacio.getPrecioMensual()+ " | Estado: "+ (espacio.isOcupado() ? "Ocupado" : "Disponible")+ "\n";
+}
+JOptionPane.showMessageDialog(this, mensaje);
+    }//GEN-LAST:event_btnFiltrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -330,14 +464,21 @@ private void limpiarCampos() {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;
+    private javax.swing.JButton btnActualizar;
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnCancelar;
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnFiltrar;
     private javax.swing.JButton btnLimpiar;
+    private javax.swing.JComboBox<String> cmbFiltroEstado;
+    private javax.swing.JComboBox<String> cmbFiltroTipo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JToggleButton jToggleButton2;

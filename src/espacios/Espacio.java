@@ -32,7 +32,14 @@ public class Espacio {
     public TipoEspacio getTipo() {
         return tipo;
     }
-    
+    public void setTipo(TipoEspacio tipo) {
+    this.tipo = tipo;
+    this.tamano = tipo.getTamano();
+    this.precioMensual = tipo.getPrecio();
+}
+    public void setPrecioMensual(double precioMensual) {
+    this.precioMensual = precioMensual;
+}
 
     public Espacio(int numero, TipoEspacio tipo) {
         this.numero = numero;

@@ -22,11 +22,12 @@ public class MenuController {
         ventana.setVisible(true);
         
     }
-    public void salir(JFrame ventanaPrincipal){
-        int respuesta = JOptionPane.showConfirmDialog(ventanaPrincipal," Desea salir del sistema?","Salir.",JOptionPane.YES_OPTION);
-       if(respuesta ==JOptionPane.YES_OPTION){
-           System.exit(0);
-       } 
+   public void salir(JFrame ventanaPrincipal) {
+    int respuesta = JOptionPane.showConfirmDialog(ventanaPrincipal,"¿Desea salir del sistema?", "Salir",JOptionPane.YES_NO_OPTION
+    );
+    if (respuesta == JOptionPane.YES_OPTION) {
+        System.exit(0);
     }
+}
 
 }

@@ -9,6 +9,7 @@ import espacios.frmEspacios;
 import empleados.frmempleados;
 import vistas.FrmCliente;
 import vistas.FrmServicio;
+import empleados.EmpleadoController;
 
 public class MenuPrincipalView extends javax.swing.JFrame {
 
@@ -16,12 +17,15 @@ public class MenuPrincipalView extends javax.swing.JFrame {
     private EspaciosController controladorEspacios;
     private ControladorServicio controladorServicio;
     private ContratoController contratoController;
+    private EmpleadoController controladorEmpleados;
+    
 
     public MenuPrincipalView() {
         initComponents();
         controladorCliente = new ControladorCliente();
         controladorEspacios = new EspaciosController();
         controladorServicio = new ControladorServicio();
+        controladorEmpleados = new EmpleadoController();
         contratoController = new ContratoController(controladorCliente, controladorEspacios, controladorServicio);
         setLocationRelativeTo(null);
 }
@@ -129,26 +133,26 @@ public class MenuPrincipalView extends javax.swing.JFrame {
     }//GEN-LAST:event_btnContratosActionPerformed
 
     private void btnEspaciosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEspaciosActionPerformed
-        frmEspacios espacioView = new frmEspacios();
-    MenuController menuController = new MenuController();
-    menuController.abreVentana(espacioView);
+       frmEspacios espacioView = new frmEspacios(controladorEspacios);
+        MenuController menuController = new MenuController();
+        menuController.abreVentana(espacioView);
 
     }//GEN-LAST:event_btnEspaciosActionPerformed
 
     private void btnEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadosActionPerformed
-        frmempleados empleadoView = new frmempleados();
+        frmempleados empleadoView = new frmempleados(controladorEmpleados);
         MenuController menuController = new MenuController();
         menuController.abreVentana(empleadoView);
     }//GEN-LAST:event_btnEmpleadosActionPerformed
 
     private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
-        FrmCliente clienteView = new FrmCliente(controladorCliente);
+        FrmCliente clienteView = new FrmCliente(controladorCliente, contratoController);
         MenuController menuController = new MenuController();
         menuController.abreVentana(clienteView);
     }//GEN-LAST:event_btnClientesActionPerformed
 
     private void btnServiciosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnServiciosActionPerformed
-        FrmServicio servicioView = new FrmServicio(controladorServicio);
+        FrmServicio servicioView = new FrmServicio(controladorServicio, contratoController);
         MenuController menuController = new MenuController();
         menuController.abreVentana(servicioView);
     }//GEN-LAST:event_btnServiciosActionPerformed

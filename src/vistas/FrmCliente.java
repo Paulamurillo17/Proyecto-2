@@ -12,6 +12,7 @@ import javax.swing.JOptionPane;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
+import contratos.ContratoController;
 
 /**
  
@@ -19,17 +20,22 @@ import java.util.Date;
  */
 public class FrmCliente extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCliente.class.getName());
-    private final ControladorCliente controlador;  
-    public FrmCliente() {
-    controlador = new ControladorCliente();
-    initComponents();
-}
+    private final ControladorCliente controlador; 
+    private final ContratoController contratoController;
+   
     /**
      * Creates new form FrmCliente
      */
-   public FrmCliente(ControladorCliente controlador) {
-        this.controlador = controlador;
-        initComponents();
+  public FrmCliente() {
+    controlador = new ControladorCliente();
+    contratoController = null;
+    initComponents();
+}
+
+public FrmCliente(ControladorCliente controlador, ContratoController contratoController) {
+    this.controlador = controlador;
+    this.contratoController = contratoController;
+    initComponents();
 }
     
     /**
@@ -65,7 +71,7 @@ public class FrmCliente extends javax.swing.JFrame {
         brEliminar2 = new javax.swing.JButton();
         jDateChooser1 = new com.toedter.calendar.JDateChooser();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         btCliente.setFont(new java.awt.Font("Segoe UI", 2, 18)); // NOI18N
         btCliente.setText("Clientes");
@@ -290,32 +296,25 @@ try {
 
     private void brEliminar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_brEliminar2ActionPerformed
        String identificacion = brIdentificacion.getText();
-
-int respuesta = JOptionPane.showConfirmDialog(
-        this,
-        "¿Está seguro de eliminar este cliente?",
-        "Confirmar eliminación",
-        JOptionPane.YES_NO_OPTION
+       if (contratoController != null && contratoController.clienteTieneContratosVigentes(identificacion)) {
+    JOptionPane.showMessageDialog(this,"No se puede eliminar el cliente porque tiene contratos pendientes o activos."
+    );
+    return;
+}
+int respuesta = JOptionPane.showConfirmDialog(this,"¿Está seguro de eliminar este cliente?","Confirmar eliminación",JOptionPane.YES_NO_OPTION
 );
-
 if (respuesta == JOptionPane.YES_OPTION) {
-
     try {
         controlador.eliminarCliente(identificacion);
-
-        JOptionPane.showMessageDialog(this,
-                "Cliente eliminado correctamente.");
-
+        JOptionPane.showMessageDialog(this,"Cliente eliminado correctamente.");
         brIdentificacion.setText("");
         brNombre.setText("");
         brApellido.setText("");
         brTelefono.setText("");
         brCorreo.setText("");
         jDateChooser1.setDate(null);
-
     } catch (ClienteExcepcion ex) {
-        JOptionPane.showMessageDialog(this,
-                ex.getMessage());
+        JOptionPane.showMessageDialog(this,ex.getMessage());
     }
 }
     }//GEN-LAST:event_brEliminar2ActionPerformed

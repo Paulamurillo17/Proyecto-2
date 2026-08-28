@@ -18,33 +18,35 @@ public class puestocontroller {
         return lista;
     }
   public Puesto obtenerPuestoPorTexto(String texto) {
-        switch (texto) {
-            case "Administrador": 
-                return Puesto.ADMINISTRADOR;
-            case "Recepcionista":
-                return Puesto.RECEPCIONISTA;
-            case "Encargado Bodega":
-                return Puesto.ENCARGADO_BODEGA;
-            case "Mantenimiento": 
-                return Puesto.MANTENIMIENTO;
-            case "Operario Carga": 
-                return Puesto.OPERARIO_CARGA;
-            default: return null;
-        }
-  }
+    switch (texto) {
+        case "Administrador":
+            return Puesto.ADMINISTRADOR;
+        case "Recepcionista":
+            return Puesto.RECEPCIONISTA;
+        case "Encargado de Bodega":
+            return Puesto.ENCARGADO_BODEGA;
+        case "Mantenimiento":
+            return Puesto.MANTENIMIENTO;
+        case "Operario de Cargas":
+            return Puesto.OPERARIO_CARGA;
+        default:
+            return null;
+    }
+}
   public String obtenerTextoPuesto(Puesto puesto) {
-        switch (puesto) {
-            case ADMINISTRADOR:
-                return "Administrador";
-            case RECEPCIONISTA: 
-                return "Recepcionista";
-            case ENCARGADO_BODEGA:
-                return "Encargado Bodega";
-            case MANTENIMIENTO:
-                return "Mantenimiento";
-            case OPERARIO_CARGA: 
-                return "Operario Carga";
-            default: return "";
+    switch (puesto) {
+        case ADMINISTRADOR:
+            return "Administrador";
+        case RECEPCIONISTA:
+            return "Recepcionista";
+        case ENCARGADO_BODEGA:
+            return "Encargado de Bodega";
+        case MANTENIMIENTO:
+            return "Mantenimiento";
+        case OPERARIO_CARGA:
+            return "Operario de Cargas";
+        default:
+            return "";
         }
     }
 }

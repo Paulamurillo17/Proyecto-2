@@ -114,18 +114,13 @@ public class ControladorCliente {
         cliente.setCorreo(correo);
     }
 
-    public void eliminarCliente(String identificacion)
-            throws ClienteExcepcion {
-        Cliente cliente = buscarCliente(identificacion);
-
-        if (cliente == null) {
-            throw new ClienteExcepcion(
-                    "No se encontró un cliente con esa identificación."
-            );
-        }
-
-       
+   public void eliminarCliente(String identificacion) throws ClienteExcepcion {
+    Cliente cliente = buscarCliente(identificacion);
+    if (cliente == null) {
+        throw new ClienteExcepcion("No se encontró un cliente con esa identificación.");
     }
+    clientes.remove(cliente);
+}
 
     public ArrayList<Cliente> filtrarPorNombre(String nombre) {
         ArrayList<Cliente> resultado = new ArrayList<>();

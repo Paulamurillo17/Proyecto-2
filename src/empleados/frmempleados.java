@@ -111,6 +111,7 @@ public frmempleados(EmpleadoController controlador) {
 
         jLabel7.setText("Salario");
 
+        textSalario.setEditable(false);
         textSalario.addActionListener(this::textSalarioActionPerformed);
 
         javax.swing.GroupLayout panel2Layout = new javax.swing.GroupLayout(panel2);
@@ -366,11 +367,15 @@ public frmempleados(EmpleadoController controlador) {
     }//GEN-LAST:event_TextTelefonoActionPerformed
 
     private void TexPuestoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TexPuestoActionPerformed
-        
+         String textoPuesto = TexPuesto.getSelectedItem().toString();
+    Puesto puesto = controladorPuesto.obtenerPuestoPorTexto(textoPuesto);
+    if (puesto != null) {
+        textSalario.setText(Double.toString(puesto.getSalario()));
+    }
     }//GEN-LAST:event_TexPuestoActionPerformed
 
     private void textSalarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textSalarioActionPerformed
-        
+         
     }//GEN-LAST:event_textSalarioActionPerformed
 
     /**

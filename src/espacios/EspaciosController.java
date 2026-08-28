@@ -18,9 +18,15 @@ public class EspaciosController {
     espacios.add(espacio);
     }
     
-    public void eliminarEspacio(Espacio espacio){
-    espacios.remove(espacio);
+    public void eliminarEspacio(Espacio espacio) {
+    if (espacio == null) {
+        throw new IllegalArgumentException("No se encontró el espacio.");
     }
+    if (espacio.isOcupado()) {
+        throw new IllegalArgumentException("No se puede eliminar un espacio ocupado.");
+    }
+    espacios.remove(espacio);
+}
     
     public ArrayList<Espacio>getEspacios(){
     return espacios;
@@ -42,6 +48,31 @@ public class EspaciosController {
         }
     }
     return null;
+}
+    public void actualizarEspacio(int numero, TipoEspacio tipo, double precioMensual) {
+    Espacio espacio = buscarEspacio(numero);
+    if (espacio == null) {
+        throw new IllegalArgumentException("No se encontró el espacio.");
+    }
+    if (tipo == null) {
+        throw new IllegalArgumentException("Debe seleccionar un tipo de espacio.");
+    }
+    if (precioMensual <= 0) {
+        throw new IllegalArgumentException("El precio debe ser mayor que cero.");
+    }
+    espacio.setTipo(tipo);
+    espacio.setPrecioMensual(precioMensual);
+}
+    public ArrayList<Espacio> filtrarEspacios(TipoEspacio tipo, String estado) {
+    ArrayList<Espacio> resultados = new ArrayList<Espacio>();
+    for (Espacio espacio : espacios) {
+        boolean cumpleTipo = tipo == null || espacio.getTipo() == tipo;
+        boolean cumpleEstado = estado == null|| estado.equals("Todos")|| (estado.equals("Disponible") && !espacio.isOcupado())|| (estado.equals("Ocupado") && espacio.isOcupado());
+        if (cumpleTipo && cumpleEstado) {
+            resultados.add(espacio);
+        }
+    }
+    return resultados;
 }
     
     }

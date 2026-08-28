@@ -3,6 +3,7 @@ import controladorServicios.ControladorServicio;
 import modeloServicios.Servicio;
 import excepciones.ServicioExcepcion;
 import javax.swing.JOptionPane;
+import contratos.ContratoController;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -16,17 +17,22 @@ public class FrmServicio extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmServicio.class.getName());
     private final ControladorServicio controlador;
-    public FrmServicio() {
-    controlador = new ControladorServicio();
-    initComponents();
-}
+    private final ContratoController contratoController;
+
     /**
      * Creates new form FrmServicio
      */
-   public FrmServicio(ControladorServicio controlador) {
-    this.controlador = controlador;
+   public FrmServicio() {
+    controlador = new ControladorServicio();
+    contratoController = null;
     initComponents();
-    }
+}
+
+public FrmServicio(ControladorServicio controlador, ContratoController contratoController) {
+    this.controlador = controlador;
+    this.contratoController = contratoController;
+    initComponents();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -56,7 +62,7 @@ public class FrmServicio extends javax.swing.JFrame {
         btBuscar = new javax.swing.JButton();
         btActualizar = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Papyrus", 3, 14)); // NOI18N
         jLabel1.setText("SERVICIOS");
@@ -182,21 +188,17 @@ public class FrmServicio extends javax.swing.JFrame {
     private void btEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btEliminarActionPerformed
        try {
     int codigo = Integer.parseInt(brCodigo.getText());
+    if (contratoController != null
+        && contratoController.servicioEstaEnUso(codigo)) {
 
-    int respuesta = JOptionPane.showConfirmDialog(
-            this,
-            "¿Está seguro de eliminar este servicio?",
-            "Confirmar eliminación",
-            JOptionPane.YES_NO_OPTION
+    JOptionPane.showMessageDialog(this,"No se puede eliminar el servicio porque está incluido en un contrato pendiente o activo."
     );
-
+    return;
+    }
+    int respuesta = JOptionPane.showConfirmDialog(this, "¿Está seguro de eliminar este servicio?","Confirmar eliminación",JOptionPane.YES_NO_OPTION);
     if (respuesta == JOptionPane.YES_OPTION) {
-
         controlador.eliminarServicio(codigo);
-
-        JOptionPane.showMessageDialog(this,
-                "Servicio eliminado correctamente.");
-
+        JOptionPane.showMessageDialog(this,"Servicio eliminado correctamente.");
         brCodigo.setText("");
         brNombre.setText("");
         brDescripcion.setText("");
@@ -204,14 +206,9 @@ public class FrmServicio extends javax.swing.JFrame {
     }
 
 } catch (NumberFormatException ex) {
-
-    JOptionPane.showMessageDialog(this,
-            "El código debe ser un número.");
-
+    JOptionPane.showMessageDialog(this,"El código debe ser un número.");
 } catch (ServicioExcepcion ex) {
-
-    JOptionPane.showMessageDialog(this,
-            ex.getMessage());
+    JOptionPane.showMessageDialog(this,ex.getMessage());
 }
     }//GEN-LAST:event_btEliminarActionPerformed
 
@@ -227,13 +224,11 @@ public class FrmServicio extends javax.swing.JFrame {
             precio
     );
 
-    JOptionPane.showMessageDialog(this,
-            "Servicio actualizado correctamente.");
+    JOptionPane.showMessageDialog(this,"Servicio actualizado correctamente.");
 
 } catch (NumberFormatException ex) {
 
-    JOptionPane.showMessageDialog(this,
-            "El código y el precio deben ser números.");
+    JOptionPane.showMessageDialog(this,"El código y el precio deben ser números.");
 
 } catch (ServicioExcepcion ex) {
 
@@ -250,16 +245,13 @@ public class FrmServicio extends javax.swing.JFrame {
 
     controlador.agregarServicio(nombre, descripcion, precio);
 
-    JOptionPane.showMessageDialog(this,
-            "Servicio agregado correctamente.");
+    JOptionPane.showMessageDialog(this,"Servicio agregado correctamente.");
 
 } catch (NumberFormatException ex) {
-    JOptionPane.showMessageDialog(this,
-            "El precio debe ser un número.");
+    JOptionPane.showMessageDialog(this, "El precio debe ser un número.");
 
 } catch (ServicioExcepcion ex) {
-    JOptionPane.showMessageDialog(this,
-            ex.getMessage());
+    JOptionPane.showMessageDialog(this,ex.getMessage());
 }
     }//GEN-LAST:event_btAgregarActionPerformed
 
@@ -270,8 +262,7 @@ public class FrmServicio extends javax.swing.JFrame {
     Servicio servicio = controlador.buscarServicio(codigo);
 
     if (servicio == null) {
-        JOptionPane.showMessageDialog(this,
-                "No se encontró un servicio con ese código.");
+        JOptionPane.showMessageDialog(this, "No se encontró un servicio con ese código.");
         return;
     }
 
@@ -280,8 +271,7 @@ public class FrmServicio extends javax.swing.JFrame {
     brPrecio.setText(String.valueOf(servicio.getPrecio()));
 
 } catch (NumberFormatException ex) {
-    JOptionPane.showMessageDialog(this,
-            "El código debe ser un número.");
+    JOptionPane.showMessageDialog(this, "El código debe ser un número.");
 }
     }//GEN-LAST:event_btBuscarActionPerformed
 
