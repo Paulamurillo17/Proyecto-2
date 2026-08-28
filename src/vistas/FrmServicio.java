@@ -1,5 +1,8 @@
-package controladorServicios;
-
+package vistas;
+import controladorServicios.ControladorServicio;
+import modeloServicios.Servicio;
+import excepciones.ServicioExcepcion;
+import javax.swing.JOptionPane;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -12,12 +15,13 @@ package controladorServicios;
 public class FrmServicio extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmServicio.class.getName());
-
+    private final ControladorServicio controlador = new ControladorServicio();
     /**
      * Creates new form FrmServicio
      */
     public FrmServicio() {
         initComponents();
+       
     }
 
     /**
@@ -73,8 +77,10 @@ public class FrmServicio extends javax.swing.JFrame {
         btEliminar.addActionListener(this::btEliminarActionPerformed);
 
         btAgregar.setText("AGREGAR");
+        btAgregar.addActionListener(this::btAgregarActionPerformed);
 
         btBuscar.setText("BUSCAR");
+        btBuscar.addActionListener(this::btBuscarActionPerformed);
 
         btActualizar.setText("ACTUALIZAR");
         btActualizar.addActionListener(this::btActualizarActionPerformed);
@@ -170,12 +176,110 @@ public class FrmServicio extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btEliminarActionPerformed
-        // TODO add your handling code here:
+       try {
+    int codigo = Integer.parseInt(brCodigo.getText());
+
+    int respuesta = JOptionPane.showConfirmDialog(
+            this,
+            "¿Está seguro de eliminar este servicio?",
+            "Confirmar eliminación",
+            JOptionPane.YES_NO_OPTION
+    );
+
+    if (respuesta == JOptionPane.YES_OPTION) {
+
+        controlador.eliminarServicio(codigo);
+
+        JOptionPane.showMessageDialog(this,
+                "Servicio eliminado correctamente.");
+
+        brCodigo.setText("");
+        brNombre.setText("");
+        brDescripcion.setText("");
+        brPrecio.setText("");
+    }
+
+} catch (NumberFormatException ex) {
+
+    JOptionPane.showMessageDialog(this,
+            "El código debe ser un número.");
+
+} catch (ServicioExcepcion ex) {
+
+    JOptionPane.showMessageDialog(this,
+            ex.getMessage());
+}
     }//GEN-LAST:event_btEliminarActionPerformed
 
     private void btActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btActualizarActionPerformed
-        // TODO add your handling code here:
+       try {
+    int codigo = Integer.parseInt(brCodigo.getText());
+    String descripcion = brDescripcion.getText();
+    double precio = Double.parseDouble(brPrecio.getText());
+
+    controlador.actualizarServicio(
+            codigo,
+            descripcion,
+            precio
+    );
+
+    JOptionPane.showMessageDialog(this,
+            "Servicio actualizado correctamente.");
+
+} catch (NumberFormatException ex) {
+
+    JOptionPane.showMessageDialog(this,
+            "El código y el precio deben ser números.");
+
+} catch (ServicioExcepcion ex) {
+
+    JOptionPane.showMessageDialog(this,
+            ex.getMessage());
+}
     }//GEN-LAST:event_btActualizarActionPerformed
+
+    private void btAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btAgregarActionPerformed
+        try {
+    String nombre = brNombre.getText();
+    String descripcion = brDescripcion.getText();
+    double precio = Double.parseDouble(brPrecio.getText());
+
+    controlador.agregarServicio(nombre, descripcion, precio);
+
+    JOptionPane.showMessageDialog(this,
+            "Servicio agregado correctamente.");
+
+} catch (NumberFormatException ex) {
+    JOptionPane.showMessageDialog(this,
+            "El precio debe ser un número.");
+
+} catch (ServicioExcepcion ex) {
+    JOptionPane.showMessageDialog(this,
+            ex.getMessage());
+}
+    }//GEN-LAST:event_btAgregarActionPerformed
+
+    private void btBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btBuscarActionPerformed
+      try {
+    int codigo = Integer.parseInt(brCodigo.getText());
+
+    Servicio servicio = controlador.buscarServicio(codigo);
+
+    if (servicio == null) {
+        JOptionPane.showMessageDialog(this,
+                "No se encontró un servicio con ese código.");
+        return;
+    }
+
+    brNombre.setText(servicio.getNombre());
+    brDescripcion.setText(servicio.getDescripcion());
+    brPrecio.setText(String.valueOf(servicio.getPrecio()));
+
+} catch (NumberFormatException ex) {
+    JOptionPane.showMessageDialog(this,
+            "El código debe ser un número.");
+}
+    }//GEN-LAST:event_btBuscarActionPerformed
 
     /**
      * @param args the command line arguments

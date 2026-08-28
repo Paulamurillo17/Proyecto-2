@@ -2,15 +2,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package controladorclientes;
+package vistas;
+
+
+import controladorclientes.ControladorCliente;
+import modeloCliente.Cliente;
+import excepciones.ClienteExcepcion;
+import javax.swing.JOptionPane;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
 
 /**
- *
+ 
  * @author ylpjk
  */
 public class FrmCliente extends javax.swing.JFrame {
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCliente.class.getName());
+    private final ControladorCliente controlador = new ControladorCliente();  
 
     /**
      * Creates new form FrmCliente
@@ -18,7 +27,7 @@ public class FrmCliente extends javax.swing.JFrame {
     public FrmCliente() {
         initComponents();
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -80,12 +89,16 @@ public class FrmCliente extends javax.swing.JFrame {
         jScrollPane6.setViewportView(brCorreo);
 
         btAgregar2.setText("AGREGAR");
+        btAgregar2.addActionListener(this::btAgregar2ActionPerformed);
 
         btBuscar2.setText("BUSCAR");
+        btBuscar2.addActionListener(this::btBuscar2ActionPerformed);
 
         btActualizar2.setText("ACTUALIZAR");
+        btActualizar2.addActionListener(this::btActualizar2ActionPerformed);
 
         brEliminar2.setText("ELIMINAR");
+        brEliminar2.addActionListener(this::brEliminar2ActionPerformed);
 
         javax.swing.GroupLayout btCorreoLayout = new javax.swing.GroupLayout(btCorreo);
         btCorreo.setLayout(btCorreoLayout);
@@ -189,6 +202,123 @@ public class FrmCliente extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btAgregar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btAgregar2ActionPerformed
+Date fechaSeleccionada = jDateChooser1.getDate();
+
+if (fechaSeleccionada == null) {
+    JOptionPane.showMessageDialog(this,
+            "Debe seleccionar una fecha de nacimiento.");
+    return;
+}
+
+LocalDate fecha = fechaSeleccionada.toInstant()
+        .atZone(ZoneId.systemDefault())
+        .toLocalDate();
+
+try {
+    Cliente cliente = new Cliente(
+            brIdentificacion.getText(),
+            brNombre.getText(),
+            brApellido.getText(),
+            fecha,
+            brTelefono.getText(),
+            brCorreo.getText()
+    );
+
+    controlador.agregarCliente(cliente);
+
+    JOptionPane.showMessageDialog(this,
+            "Cliente agregado correctamente.");
+
+} catch (ClienteExcepcion ex) {
+    JOptionPane.showMessageDialog(this,
+            ex.getMessage());
+}
+    }//GEN-LAST:event_btAgregar2ActionPerformed
+
+    private void btBuscar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btBuscar2ActionPerformed
+      String identificacion = brIdentificacion.getText();
+
+Cliente cliente = controlador.buscarCliente(identificacion);
+
+if (cliente == null) {
+    JOptionPane.showMessageDialog(this,
+            "No se encontró ningún cliente con esa identificación.");
+    return;
+}
+
+brNombre.setText(cliente.getNombre());
+brApellido.setText(cliente.getApellidos());
+brTelefono.setText(cliente.getTelefono());
+brCorreo.setText(cliente.getCorreo());
+
+Date fechaParaMostrar = Date.from(
+        cliente.getFechaNacimiento()
+                .atStartOfDay(ZoneId.systemDefault())
+                .toInstant()
+);
+
+jDateChooser1.setDate(fechaParaMostrar);
+    }//GEN-LAST:event_btBuscar2ActionPerformed
+
+    private void btActualizar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btActualizar2ActionPerformed
+        String identificacion = brIdentificacion.getText();
+String nombre = brNombre.getText();
+String apellidos = brApellido.getText();
+String telefono = brTelefono.getText();
+String correo = brCorreo.getText();
+
+try {
+    controlador.actualizarCliente(
+            identificacion,
+            nombre,
+            apellidos,
+            telefono,
+            correo
+    );
+
+    JOptionPane.showMessageDialog(this,
+            "Cliente actualizado correctamente.");
+
+} catch (ClienteExcepcion ex) {
+    JOptionPane.showMessageDialog(this,
+            ex.getMessage());
+}
+    }//GEN-LAST:event_btActualizar2ActionPerformed
+
+    private void brEliminar2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_brEliminar2ActionPerformed
+       String identificacion = brIdentificacion.getText();
+
+int respuesta = JOptionPane.showConfirmDialog(
+        this,
+        "¿Está seguro de eliminar este cliente?",
+        "Confirmar eliminación",
+        JOptionPane.YES_NO_OPTION
+);
+
+if (respuesta == JOptionPane.YES_OPTION) {
+
+    try {
+        controlador.eliminarCliente(identificacion);
+
+        JOptionPane.showMessageDialog(this,
+                "Cliente eliminado correctamente.");
+
+        brIdentificacion.setText("");
+        brNombre.setText("");
+        brApellido.setText("");
+        brTelefono.setText("");
+        brCorreo.setText("");
+        jDateChooser1.setDate(null);
+
+    } catch (ClienteExcepcion ex) {
+        JOptionPane.showMessageDialog(this,
+                ex.getMessage());
+    }
+}
+    }//GEN-LAST:event_brEliminar2ActionPerformed
+  
 
     /**
      * @param args the command line arguments
