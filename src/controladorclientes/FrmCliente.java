@@ -46,10 +46,10 @@ public class FrmCliente extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jScrollPane6 = new javax.swing.JScrollPane();
         brCorreo = new javax.swing.JTextPane();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        btAgregar2 = new javax.swing.JButton();
+        btBuscar2 = new javax.swing.JButton();
+        btActualizar2 = new javax.swing.JButton();
+        brEliminar2 = new javax.swing.JButton();
         jDateChooser1 = new com.toedter.calendar.JDateChooser();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -79,13 +79,13 @@ public class FrmCliente extends javax.swing.JFrame {
 
         jScrollPane6.setViewportView(brCorreo);
 
-        jButton1.setText("AGREGAR");
+        btAgregar2.setText("AGREGAR");
 
-        jButton2.setText("BUSCAR");
+        btBuscar2.setText("BUSCAR");
 
-        jButton3.setText("ACTUALIZAR");
+        btActualizar2.setText("ACTUALIZAR");
 
-        jButton4.setText("ELIMINAR");
+        brEliminar2.setText("ELIMINAR");
 
         javax.swing.GroupLayout btCorreoLayout = new javax.swing.GroupLayout(btCorreo);
         btCorreo.setLayout(btCorreoLayout);
@@ -113,17 +113,17 @@ public class FrmCliente extends javax.swing.JFrame {
                 .addContainerGap(86, Short.MAX_VALUE)
                 .addGroup(btCorreoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btCorreoLayout.createSequentialGroup()
-                        .addComponent(jButton1)
+                        .addComponent(btAgregar2)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton2)
+                        .addComponent(btBuscar2)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton3)
+                        .addComponent(btActualizar2)
                         .addGap(20, 20, 20)
-                        .addComponent(jButton4)
+                        .addComponent(brEliminar2)
                         .addGap(68, 68, 68))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btCorreoLayout.createSequentialGroup()
                         .addComponent(btCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(226, 226, 226))))
+                        .addGap(215, 215, 215))))
         );
         btCorreoLayout.setVerticalGroup(
             btCorreoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -163,10 +163,10 @@ public class FrmCliente extends javax.swing.JFrame {
                     .addComponent(btApellido))
                 .addGap(33, 33, 33)
                 .addGroup(btCorreoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3)
-                    .addComponent(jButton4))
+                    .addComponent(btAgregar2)
+                    .addComponent(btBuscar2)
+                    .addComponent(btActualizar2)
+                    .addComponent(brEliminar2))
                 .addContainerGap(138, Short.MAX_VALUE))
         );
 
@@ -218,20 +218,20 @@ public class FrmCliente extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextPane brApellido;
     private javax.swing.JTextPane brCorreo;
+    private javax.swing.JButton brEliminar2;
     private javax.swing.JTextPane brIdentificacion;
     private javax.swing.JTextPane brNombre;
     private javax.swing.JTextPane brTelefono;
+    private javax.swing.JButton btActualizar2;
+    private javax.swing.JButton btAgregar2;
     private javax.swing.JLabel btApellido;
+    private javax.swing.JButton btBuscar2;
     private javax.swing.JLabel btCliente;
     private javax.swing.JPanel btCorreo;
     private javax.swing.JLabel btIdentificacion;
     private javax.swing.JLabel btNacimiento;
     private javax.swing.JLabel btNombre;
     private javax.swing.JLabel btTelefono;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     private com.toedter.calendar.JDateChooser jDateChooser1;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
