@@ -5,11 +5,10 @@ import contratos.ContratoView;
 import controladorServicios.ControladorServicio;
 import controladorclientes.ControladorCliente;
 import espacios.EspaciosController;
-import java.util.ArrayList;
-import modeloCliente.Cliente;
-import modeloServicios.Servicio;
 import espacios.frmEspacios;
 import empleados.frmempleados;
+import vistas.FrmCliente;
+import vistas.FrmServicio;
 
 public class MenuPrincipalView extends javax.swing.JFrame {
 
@@ -20,14 +19,12 @@ public class MenuPrincipalView extends javax.swing.JFrame {
 
     public MenuPrincipalView() {
         initComponents();
-        ArrayList<Cliente> clientes = new ArrayList<Cliente>();
-        ArrayList<Servicio> servicios = new ArrayList<Servicio>();
-        controladorCliente = new ControladorCliente(clientes);
+        controladorCliente = new ControladorCliente();
         controladorEspacios = new EspaciosController();
-        controladorServicio = new ControladorServicio(servicios, 1);
+        controladorServicio = new ControladorServicio();
         contratoController = new ContratoController(controladorCliente, controladorEspacios, controladorServicio);
         setLocationRelativeTo(null);
-    }
+}
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -53,6 +50,7 @@ public class MenuPrincipalView extends javax.swing.JFrame {
         lblTitulo.setText("MENÚ PRINCIPAL");
 
         btnClientes.setText("Clientes");
+        btnClientes.addActionListener(this::btnClientesActionPerformed);
 
         btnEmpleados.setText("Empleados");
         btnEmpleados.addActionListener(this::btnEmpleadosActionPerformed);
@@ -61,6 +59,7 @@ public class MenuPrincipalView extends javax.swing.JFrame {
         btnEspacios.addActionListener(this::btnEspaciosActionPerformed);
 
         btnServicios.setText("Servicios");
+        btnServicios.addActionListener(this::btnServiciosActionPerformed);
 
         btnContratos.setText("Contratos");
         btnContratos.addActionListener(this::btnContratosActionPerformed);
@@ -141,6 +140,18 @@ public class MenuPrincipalView extends javax.swing.JFrame {
         MenuController menuController = new MenuController();
         menuController.abreVentana(empleadoView);
     }//GEN-LAST:event_btnEmpleadosActionPerformed
+
+    private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
+        FrmCliente clienteView = new FrmCliente(controladorCliente);
+        MenuController menuController = new MenuController();
+        menuController.abreVentana(clienteView);
+    }//GEN-LAST:event_btnClientesActionPerformed
+
+    private void btnServiciosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnServiciosActionPerformed
+        FrmServicio servicioView = new FrmServicio(controladorServicio);
+        MenuController menuController = new MenuController();
+        menuController.abreVentana(servicioView);
+    }//GEN-LAST:event_btnServiciosActionPerformed
 
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
