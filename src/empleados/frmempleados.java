@@ -14,16 +14,23 @@ import puestos.puestocontroller;
 public class frmempleados extends javax.swing.JFrame {
     
 private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frmempleados.class.getName());
-private EmpleadoController controlador = new EmpleadoController();
+private EmpleadoController controlador;
 private puestocontroller controladorPuesto = new puestocontroller();
 
     /**
      * Creates new form frmempleados
      */
     public frmempleados() {
-        initComponents();
-       
-    }
+    this(new EmpleadoController());
+}
+
+public frmempleados(EmpleadoController controlador) {
+    initComponents();
+    this.controlador = controlador;
+    setLocationRelativeTo(null);
+}
+
+    
     private void limpiarCampos() {
     texIdentificacion.setText("");
     TextNombre.setText("");
@@ -250,7 +257,7 @@ private puestocontroller controladorPuesto = new puestocontroller();
    String identificacion = texIdentificacion.getText();
 
     if (identificacion.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Primero busque un empleado para actualizar.");
+        JOptionPane.showMessageDialog(this, "Primero debe buscar un empleado para actualizar.");
         return;
     }
 
@@ -301,7 +308,7 @@ private puestocontroller controladorPuesto = new puestocontroller();
       String identificacion = texIdentificacion.getText();
 
     if (identificacion.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Escriba una identificación para buscar.");
+        JOptionPane.showMessageDialog(this, "Debe digitar una identificacion.");
         return;
     }
 
