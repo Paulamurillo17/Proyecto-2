@@ -15,13 +15,17 @@ import javax.swing.JOptionPane;
 public class FrmServicio extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmServicio.class.getName());
-    private final ControladorServicio controlador = new ControladorServicio();
+    private final ControladorServicio controlador;
+    public FrmServicio() {
+    controlador = new ControladorServicio();
+    initComponents();
+}
     /**
      * Creates new form FrmServicio
      */
-    public FrmServicio() {
-        initComponents();
-       
+   public FrmServicio(ControladorServicio controlador) {
+    this.controlador = controlador;
+    initComponents();
     }
 
     /**
