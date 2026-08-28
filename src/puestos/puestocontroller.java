@@ -10,44 +10,26 @@ import java.util.ArrayList;
  * @author pg610
  */
 public class puestocontroller {
-  public ArrayList<Puesto> listarPuestos() {
-        ArrayList<Puesto> lista = new ArrayList<>();
+    public ArrayList<Puesto> listarPuestos() {
+        ArrayList<Puesto> lista = new ArrayList<Puesto>();
+
         for (Puesto puesto : Puesto.values()) {
             lista.add(puesto);
         }
         return lista;
     }
-  public Puesto obtenerPuestoPorTexto(String texto) {
-    switch (texto) {
-        case "Administrador":
-            return Puesto.ADMINISTRADOR;
-        case "Recepcionista":
-            return Puesto.RECEPCIONISTA;
-        case "Encargado de Bodega":
-            return Puesto.ENCARGADO_BODEGA;
-        case "Mantenimiento":
-            return Puesto.MANTENIMIENTO;
-        case "Operario de Cargas":
-            return Puesto.OPERARIO_CARGA;
-        default:
-            return null;
+    public Puesto obtenerPuestoPorTexto(String texto) {
+        for (Puesto puesto : Puesto.values()) {
+            if (puesto.getNombreMostrado().equals(texto)) {
+                return puesto;
+            }
+        }
+        return null;
     }
-}
-  public String obtenerTextoPuesto(Puesto puesto) {
-    switch (puesto) {
-        case ADMINISTRADOR:
-            return "Administrador";
-        case RECEPCIONISTA:
-            return "Recepcionista";
-        case ENCARGADO_BODEGA:
-            return "Encargado de Bodega";
-        case MANTENIMIENTO:
-            return "Mantenimiento";
-        case OPERARIO_CARGA:
-            return "Operario de Cargas";
-        default:
+    public String obtenerTextoPuesto(Puesto puesto) {
+        if (puesto == null) {
             return "";
         }
+        return puesto.getNombreMostrado();
     }
 }
-

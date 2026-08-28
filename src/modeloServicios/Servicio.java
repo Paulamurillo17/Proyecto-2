@@ -9,16 +9,12 @@ package modeloServicios;
  * @author ylpjk
  */
 public class Servicio {
-    
-    private int codigo;
     private String nombre;
     private String descripcion;
+    private int codigo;
     private double precio;
 
-    public int getCodigo() {
-        return codigo;
-    }
-
+    
     public String getNombre() {
         return nombre;
     }
@@ -26,23 +22,23 @@ public class Servicio {
     public String getDescripcion() {
         return descripcion;
     }
+    public int getCodigo() {
+        return codigo;
+    }
 
     public double getPrecio() {
         return precio;
     }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
-
-    public void setPrecio(double precio) {
-        this.precio = precio;
+    public void actualizarInformacion(String nuevaDescripcion, double nuevoPrecio) {
+    descripcion = nuevaDescripcion;
+    precio = nuevoPrecio;
     }
 
     public Servicio(int codigo, String nombre, String descripcion, double precio) {
-        this.codigo = codigo;
         this.nombre = nombre;
         this.descripcion = descripcion;
+        this.codigo = codigo;
         this.precio = precio;
     }
     

@@ -6,7 +6,7 @@ package espacios;
 
 import javax.swing.JOptionPane;
 import java.util.ArrayList;
-
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author pg610
@@ -61,6 +61,17 @@ private void limpiarCampos() {
     texEstado.setText("");
     texTamanio.setSelectedIndex(0);
 }
+private void mostrarEspacioTabla(ArrayList<Espacio> listaEspacios) {
+    DefaultTableModel modelo =
+            (DefaultTableModel) tblCampos.getModel();
+    modelo.setRowCount(0);
+    for (Espacio espacio : listaEspacios) {
+        Object[] fila = {
+            espacio.getNumero(), obtenerTextoTipo(espacio.getTipo()),espacio.getTamano(),espacio.getPrecioMensual(),espacio.isOcupado() ? "Ocupado" : "Disponible"
+        };
+        modelo.addRow(fila);
+    }
+}
 
     
 
@@ -99,6 +110,8 @@ private void limpiarCampos() {
         btnActualizar = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
         btnFiltrar = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblCampos = new javax.swing.JTable();
 
         jTextField1.setText("jTextField1");
 
@@ -142,7 +155,7 @@ private void limpiarCampos() {
 
         jLabel6.setText("Filtrar por tipo:");
 
-        cmbFiltroTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " Todos, Pequeño, Mediano, Grande" }));
+        cmbFiltroTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "Pequeño", "Mediano", "Grande" }));
 
         jLabel7.setText("Filtrar por estado:");
 
@@ -227,25 +240,41 @@ private void limpiarCampos() {
         btnFiltrar.setText("Filtrar");
         btnFiltrar.addActionListener(this::btnFiltrarActionPerformed);
 
+        tblCampos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Número", "Tipo", "Tamaño", "Precio del  mes ", "Estado"
+            }
+        ));
+        jScrollPane1.setViewportView(tblCampos);
+
         javax.swing.GroupLayout panel3Layout = new javax.swing.GroupLayout(panel3);
         panel3.setLayout(panel3Layout);
         panel3Layout.setHorizontalGroup(
             panel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnAceptar)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnActualizar)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnEliminar)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnFiltrar)
+                .addGroup(panel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panel3Layout.createSequentialGroup()
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnAceptar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnActualizar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnEliminar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnFiltrar))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panel3Layout.setVerticalGroup(
@@ -261,7 +290,9 @@ private void limpiarCampos() {
                         .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(btnAceptar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(197, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(44, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -285,7 +316,7 @@ private void limpiarCampos() {
                 .addComponent(panel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(panel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(45, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -419,22 +450,22 @@ try {
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void btnFiltrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFiltrarActionPerformed
-        String tipoTexto = cmbFiltroTipo.getSelectedItem().toString();
-String estado = cmbFiltroEstado.getSelectedItem().toString();
-TipoEspacio tipo = null;
-if (!tipoTexto.equals("Todos")) {
-    tipo = obtenerTipo(tipoTexto);
-}
-ArrayList<Espacio> resultados = controlador.filtrarEspacios(tipo, estado);
-if (resultados.isEmpty()) {
-    JOptionPane.showMessageDialog(this, "No se encontraron espacios.");
-    return;
-}
-String mensaje = "";
-for (Espacio espacio : resultados) {
-    mensaje = mensaje + "Número: " + espacio.getNumero()+ " | Tipo: " + obtenerTextoTipo(espacio.getTipo())+ " | Precio: " + espacio.getPrecioMensual()+ " | Estado: "+ (espacio.isOcupado() ? "Ocupado" : "Disponible")+ "\n";
-}
-JOptionPane.showMessageDialog(this, mensaje);
+
+    String tipoTexto =cmbFiltroTipo.getSelectedItem().toString();
+    String estado =cmbFiltroEstado.getSelectedItem().toString();
+    TipoEspacio tipoSeleccionado = null;
+    if (!tipoTexto.equals("Todos")) {
+        tipoSeleccionado = obtenerTipo(tipoTexto);
+    }
+    ArrayList<Espacio> resultados =
+            controlador.filtrarEspacios(
+                    tipoSeleccionado,
+                    estado);
+    mostrarEspacioTabla(resultados);
+    if (resultados.isEmpty()) {
+        JOptionPane.showMessageDialog(this,"No se encontraron campos.");
+    }
+
     }//GEN-LAST:event_btnFiltrarActionPerformed
 
     /**
@@ -479,12 +510,14 @@ JOptionPane.showMessageDialog(this, mensaje);
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JToggleButton jToggleButton2;
     private java.awt.Panel panel1;
     private java.awt.Panel panel2;
     private java.awt.Panel panel3;
+    private javax.swing.JTable tblCampos;
     private javax.swing.JTextField texEstado;
     private javax.swing.JTextField texNumero;
     private javax.swing.JTextField texPrecio;

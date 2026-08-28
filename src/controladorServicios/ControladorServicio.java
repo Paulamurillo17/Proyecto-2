@@ -86,8 +86,8 @@ public class ControladorServicio {
             );
         }
 
-        servicio.setDescripcion(descripcion);
-        servicio.setPrecio(precio);
+      
+        servicio.actualizarInformacion(descripcion, precio);
     }
 
     public void eliminarServicio(int codigo)

@@ -9,19 +9,21 @@ package puestos;
  * @author pg610
  */
 public enum Puesto {
-    ADMINISTRADOR(950000),
-    RECEPCIONISTA(700000),
-    ENCARGADO_BODEGA(650000),
-    MANTENIMIENTO(600000),
-    OPERARIO_CARGA(575000);
-    
-   private double salario;
-
+    ADMINISTRADOR("Administrador", 950000),
+    RECEPCIONISTA("Recepcionista", 700000),
+    ENCARGADO_BODEGA("Encargado de Bodega", 650000),
+    MANTENIMIENTO("Mantenimiento", 600000),
+    OPERARIO_CARGA("Operario de Cargas", 575000);
+    private String nombreMostrado;
+    private double salario;
+    private Puesto(String nombreMostrado, double salario) {
+        this.nombreMostrado = nombreMostrado;
+        this.salario = salario;
+    }
+    public String getNombreMostrado() {
+        return nombreMostrado;
+    }
     public double getSalario() {
         return salario;
     }
-
-    private Puesto(double salario) {
-        this.salario = salario;
-    }  
 }

@@ -87,7 +87,7 @@ public frmempleados(EmpleadoController controlador) {
         panel1Layout.setVerticalGroup(
             panel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(19, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18))
         );
@@ -148,8 +148,8 @@ public frmempleados(EmpleadoController controlador) {
                             .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(panel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(textSalario, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(textSalario, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         panel2Layout.setVerticalGroup(
@@ -244,7 +244,7 @@ public frmempleados(EmpleadoController controlador) {
                 .addComponent(panel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(panel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addContainerGap(11, Short.MAX_VALUE))
         );
 
         pack();
@@ -266,7 +266,7 @@ public frmempleados(EmpleadoController controlador) {
         int telefono = Integer.parseInt(TextTelefono.getText());
         Puesto puesto = controladorPuesto.obtenerPuestoPorTexto(TexPuesto.getSelectedItem().toString());
 
-        Empleado empleadoActualizado = new Empleado(identificacion, TextNombre.getText(), telefono, puesto, puesto.getSalario());
+        Empleado empleadoActualizado = new Empleado(identificacion, TextNombre.getText(), telefono, puesto);
         controlador.ActualizarEmpleado(empleadoActualizado);
 
         JOptionPane.showMessageDialog(this, "Empleado actualizado correctamente.");
@@ -346,7 +346,7 @@ public frmempleados(EmpleadoController controlador) {
         int telefono = Integer.parseInt(telefonoTexto);
        Puesto puesto = controladorPuesto.obtenerPuestoPorTexto(puestoTexto);
 
-        Empleado empleado = new Empleado(identificacion, nombre, telefono, puesto, puesto.getSalario());
+        Empleado empleado = new Empleado(identificacion, nombre, telefono, puesto);
         controlador.agregarEmpleado(empleado);
 
         JOptionPane.showMessageDialog(this, "Empleado agregado correctamente.");

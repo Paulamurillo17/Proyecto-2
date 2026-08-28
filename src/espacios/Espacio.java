@@ -8,11 +8,15 @@ package espacios;
  * @author pg610
  */
 public class Espacio {
+   private TipoEspacio tipo;
+   private boolean ocupado;
    private int numero;
    private double tamano;
    private double precioMensual;
-   private boolean ocupado;
-   private TipoEspacio tipo;
+   
+    public TipoEspacio getTipo() {
+        return tipo;
+    }
    
     public int getNumero() {
         return numero;
@@ -29,9 +33,7 @@ public class Espacio {
     public boolean isOcupado() {
         return ocupado;   
     }
-    public TipoEspacio getTipo() {
-        return tipo;
-    }
+    
     public void setTipo(TipoEspacio tipo) {
     this.tipo = tipo;
     this.tamano = tipo.getTamano();

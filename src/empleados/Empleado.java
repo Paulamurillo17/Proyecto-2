@@ -14,7 +14,7 @@ public class Empleado {
   private String nombrecompleto;
   private int telefono;
   private Puesto puesto;
-  private double salario;
+ 
 
     public String getIdentificacion() {
         return identificacion;
@@ -33,16 +33,15 @@ public class Empleado {
     }
 
     public double getSalario() {
-        return salario;
+        return puesto.getSalario();
     }
 
-    public Empleado(String identificacion, String nombrecompleto, int telefono, Puesto puesto, double salario) {
-        this.identificacion = identificacion;
-        this.nombrecompleto = nombrecompleto;
-        this.telefono = telefono;
-        this.puesto = puesto;
-        this.salario = puesto.getSalario();
-    }
+    public Empleado(String identificacion, String nombrecompleto,int telefono, Puesto puesto) {
+    this.identificacion = identificacion;
+    this.nombrecompleto = nombrecompleto;
+    this.telefono = telefono;
+    this.puesto = puesto;
+}
   
   
 }
