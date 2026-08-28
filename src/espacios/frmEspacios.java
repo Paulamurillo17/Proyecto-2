@@ -13,13 +13,19 @@ import javax.swing.JOptionPane;
 public class frmEspacios extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frmEspacios.class.getName());
-    private EspaciosController controlador = new EspaciosController();
+    private EspaciosController controlador;
     /**
      * Creates new form frmEspacios
      */
+    
     public frmEspacios() {
-        initComponents();
-        cargarTipos();
+    this(new EspaciosController());
+}
+    public frmEspacios(EspaciosController controlador) {
+    initComponents();
+    this.controlador = controlador;
+    cargarTipos();
+    setLocationRelativeTo(null);
 }
 private void cargarTipos() {
     texTamanio.removeAllItems();
@@ -242,7 +248,7 @@ private void limpiarCampos() {
         String numeroTexto = texNumero.getText();
 
     if (numeroTexto.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Escriba un número para buscar.");
+        JOptionPane.showMessageDialog(this, "Digite un número para buscar.");
         return;
     }
 
@@ -273,7 +279,7 @@ private void limpiarCampos() {
     String tipoTexto = texTamanio.getSelectedItem().toString();
 
     if (numeroTexto.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Por favor escriba el número del espacio.");
+        JOptionPane.showMessageDialog(this, "Debe de digitar un numero en el espacio.");
         return;
     }
 
