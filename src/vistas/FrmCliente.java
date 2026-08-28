@@ -59,7 +59,6 @@ public class FrmCliente extends javax.swing.JFrame {
         btBuscar2 = new javax.swing.JButton();
         btActualizar2 = new javax.swing.JButton();
         brEliminar2 = new javax.swing.JButton();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -119,8 +118,7 @@ public class FrmCliente extends javax.swing.JFrame {
                     .addComponent(jScrollPane6)
                     .addComponent(jScrollPane1)
                     .addComponent(jScrollPane2)
-                    .addComponent(jScrollPane3)
-                    .addComponent(jDateChooser1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jScrollPane3))
                 .addGap(111, 111, 111))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btCorreoLayout.createSequentialGroup()
                 .addContainerGap(86, Short.MAX_VALUE)
@@ -156,13 +154,8 @@ public class FrmCliente extends javax.swing.JFrame {
                     .addGroup(btCorreoLayout.createSequentialGroup()
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(btCorreoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(btCorreoLayout.createSequentialGroup()
-                                .addComponent(btNacimiento)
-                                .addGap(15, 15, 15))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btCorreoLayout.createSequentialGroup()
-                                .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                        .addComponent(btNacimiento)
+                        .addGap(15, 15, 15)
                         .addGroup(btCorreoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(btCorreoLayout.createSequentialGroup()
                                 .addComponent(btTelefono)
@@ -362,7 +355,6 @@ if (respuesta == JOptionPane.YES_OPTION) {
     private javax.swing.JLabel btNacimiento;
     private javax.swing.JLabel btNombre;
     private javax.swing.JLabel btTelefono;
-    private com.toedter.calendar.JDateChooser jDateChooser1;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
