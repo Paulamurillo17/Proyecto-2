@@ -25,6 +25,26 @@ public class EspaciosController {
     public ArrayList<Espacio>getEspacios(){
     return espacios;
     }
+    
+    public boolean existeEspacio(int numero) {
+    for (Espacio espacio : espacios) {
+        if (espacio.getNumero() == numero) {
+            return true;
+        }
+    }
+    return false;
 }
+   
+    public Espacio buscarEspacio(int numero) {
+    for (Espacio espacio : espacios) {
+        if (espacio.getNumero() == numero) {
+            return espacio;
+        }
+    }
+    return null;
+}
+    
+    }
+
 
 
