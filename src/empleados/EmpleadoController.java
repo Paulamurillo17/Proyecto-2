@@ -30,15 +30,24 @@ public class EmpleadoController {
     }
     return false;
 }
-   
-   public void ActualizarEmpleado(Empleado empleado){
-   if(existeEmpleado(empleado.getIdentificacion())){
-    throw new IllegalArgumentException(
-            "La identificación ya está registrada."
-        );
+   public Empleado buscarEmpleado(String identificacion) {
+    for (Empleado empleado : empleados) {
+        if (empleado.getIdentificacion().equals(identificacion)) {
+            return empleado;
+        }
+    }
+    return null;
    }
-   
-       
-   }
-   
+   public void ActualizarEmpleado(Empleado nuevoEmpleado){
+    Empleado empleadoViejo = buscarEmpleado(nuevoEmpleado.getIdentificacion());
+    if (empleadoViejo == null) {
+        throw new IllegalArgumentException("No existe un empleadoregistrado con esa identificación.");
+    }
+    empleados.remove(empleadoViejo);
+    empleados.add(nuevoEmpleado);
 }
+  
+}
+   
+   
+
